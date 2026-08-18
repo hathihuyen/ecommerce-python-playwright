@@ -1,4 +1,7 @@
+@smoke @login
 Feature: Login Functionality
+
+@happyPath
 Scenario Outline: User logs in with valid credentials
 	Given the user navigates to the login page
 	When the user enters email "<email>" and password "<password>"
