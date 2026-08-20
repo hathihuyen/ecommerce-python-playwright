@@ -2,11 +2,7 @@
 Feature: Login Functionality
 
 @happyPath
-Scenario Outline: User logs in with valid credentials
+Scenario: User logs in with valid credentials
 	Given the user navigates to the login page
-	When the user enters email "<email>" and password "<password>"
+	When the user enters the test credentials
 	And clicks the login button
-
-	Examples:
-		| email                    | password  |
-		| johnpeter123@yopmail.com | Test@1234 |

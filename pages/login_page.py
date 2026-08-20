@@ -1,10 +1,12 @@
 from playwright.sync_api import Page, Locator
 
+from config import HOMEPAGE_URL
+
 
 class LoginPage:
     def __init__(self, page: Page):
         self.page = page
-        self.URL = "https://naveenautomationlabs.com/opencart/index.php?route=account"
+        self.URL = HOMEPAGE_URL
         # Locators
         self.email_input: Locator = page.locator("input#input-email")
         self.password_input: Locator = page.locator("input#input-password")

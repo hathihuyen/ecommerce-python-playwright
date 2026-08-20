@@ -5,11 +5,13 @@
 import pytest
 from playwright.sync_api import sync_playwright
 
+pytest_plugins = ("steps.common_steps",)
+
 @pytest.fixture(scope="session")
 def browser():
     """Fixture to launch a browser instance for the entire test session."""
     with sync_playwright() as p:
-        browser = p.chromium.launch(headless=False)  # Set headless=True for headless mode
+        browser = p.chromium.launch(headless=False)
         yield browser
         browser.close()
 

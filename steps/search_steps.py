@@ -1,29 +1,13 @@
 import pytest
-from pytest_bdd import scenarios, given, when, then, parsers
+from pytest_bdd import scenarios, when, then, parsers
 from pages.search_page import SearchPage
-from pages.login_page import LoginPage
+from steps.common_steps import click_login_button, enter_test_credentials, navigate_to_login_page
 
 scenarios('../features/search.feature')
 
 @pytest.fixture
 def search_page(page):
     return SearchPage(page)
-
-@pytest.fixture
-def login_page(page):
-    return LoginPage(page)
-
-@given("the user navigates to the login page")
-def navigate_to_login_page(login_page):
-    login_page.navigate()
-
-@when(parsers.parse('the user enters email "{email}" and password "{password}"'))
-def enter_credentials(login_page, email, password):
-    login_page.login(email, password)
-
-@when("clicks the login button")
-def click_login_button(login_page):
-    login_page.click_login_button()
 
 @when(parsers.parse('the user searches for text "{query}"'))
 def search_for_product(search_page, query):
